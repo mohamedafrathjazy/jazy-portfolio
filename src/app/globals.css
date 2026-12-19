@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Theme tokens ---------- */
+:root {
+  /* Light — "platinum daylight" */
+  --bg: 244 246 250;
+  --bg-2: 233 237 245;
+  --surface: 255 255 255;
+  --line: 15 23 42;
+  --ink: 11 17 32;
+  --muted: 82 94 117;
+  --accent: 29 99 237;
+  --cyan: 8 145 178;
+  --platinum: 100 116 139;
+  --glass: 255 255 255;
+  --glass-a: 0.66;
+  --line-a: 0.09;
+  color-scheme: light;
+}
+.dark {
+  /* Dark — obsidian & midnight navy */
+  --bg: 5 7 12;
+  --bg-2: 9 14 28;
+  --surface: 13 19 36;
+  --line: 148 178 230;
+  --ink: 236 241 250;
+  --muted: 146 160 186;
+  --accent: 59 130 246;
+  --cyan: 34 211 238;
+  --platinum: 203 213 225;
+  --glass: 16 24 46;
+  --glass-a: 0.45;
+  --line-a: 0.12;
+  color-scheme: dark;
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+html { overflow-x: clip; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: rgb(var(--accent) / 0.3); }
+
+/* ---------- Building blocks ---------- */
+@layer components {
+  .glass {
+    background: rgb(var(--glass) / var(--glass-a));
+    border: 1px solid rgb(var(--line) / var(--line-a));
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+  .hairline { border-color: rgb(var(--line) / var(--line-a)); }
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.28em] text-cyan;
+  }
+  .h-section {
+    @apply font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-5xl;
+    text-wrap: balance;
+  }
+  .lede { @apply mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg; text-wrap: pretty; }
+  .text-gradient {
+    background: linear-gradient(100deg, rgb(var(--ink)) 10%, rgb(var(--accent)) 55%, rgb(var(--cyan)) 90%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium text-muted;
+    border-color: rgb(var(--line) / var(--line-a));
+    background: rgb(var(--surface) / 0.5);
+  }
+  /* Animated gradient border */
+  .gradient-border { position: relative; isolation: isolate; }
+  .gradient-border::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; z-index: -1;
+    background: conic-gradient(from var(--angle), transparent 0 60%, rgb(var(--accent)) 75%, rgb(var(--cyan)) 85%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    animation: border-spin 6s linear infinite; opacity: 0.85;
+  }
+  .tech-grid {
+    background-image:
+      linear-gradient(rgb(var(--line) / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--line) / 0.06) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .focus-ring { @apply outline-none focus-visible:ring-2 focus-visible:ring-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-bg; }
+}
+
+@keyframes border-spin { to { --angle: 360deg; } }
+
+/* Prose for articles */
+.prose-hub h2 { @apply mt-10 font-display text-2xl font-semibold text-ink; }
+.prose-hub h3 { @apply mt-8 font-display text-lg font-semibold text-ink; }
+.prose-hub p { @apply mt-4 leading-relaxed text-muted; }
+.prose-hub ul { @apply mt-4 list-disc space-y-2 pl-5 text-muted; }
+.prose-hub strong { @apply text-ink; }
+
+/* Reduced motion: keep everything readable and still */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Monogram draw-on */
+.mj-draw { animation: mj-draw 1.4s cubic-bezier(.65,0,.35,1) forwards; }
+.mj-d2 { animation-delay: .35s; }
+.mj-d3 { animation-delay: .7s; }
+@keyframes mj-draw { to { stroke-dashoffset: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+section[id] { scroll-margin-top: 72px; }
