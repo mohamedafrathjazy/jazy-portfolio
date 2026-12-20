@@ -113,7 +113,7 @@ body {
   }
 }
 
-/* Monogram draw-on */
+/* (draw-on helpers) */
 .mj-draw { animation: mj-draw 1.4s cubic-bezier(.65,0,.35,1) forwards; }
 .mj-d2 { animation-delay: .35s; }
 .mj-d3 { animation-delay: .7s; }

@@ -1,8 +1,10 @@
 /** @type {import('next').NextConfig} */
+// NEXT_BASE_PATH lets the same code deploy at a domain root (Vercel/Netlify) or a sub-path (GitHub Pages: /jazy-portfolio).
+const basePath = process.env.NEXT_BASE_PATH || "";
 const nextConfig = {
-  // Static export: deploy the /out folder to Vercel, Netlify, Azure Static Web Apps, GitHub Pages or any web host.
   output: "export",
-  images: { unoptimized: true }, // images are pre-optimised WebP in /public
+  basePath,
+  images: { unoptimized: true },
   trailingSlash: true,
   reactStrictMode: true,
 };

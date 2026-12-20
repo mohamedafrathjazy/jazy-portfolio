@@ -1,7 +1,6 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { Monogram } from "./Monogram";
 
 const steps = ["Initializing infrastructure", "Establishing secure connections", "Loading professional identity"];
 const KEY = "maj-intro-seen";
@@ -46,12 +45,20 @@ export function Loader() {
           <div className="tech-grid absolute inset-0 opacity-40 [mask-image:radial-gradient(circle_at_center,black,transparent_65%)]" />
           <div className="absolute h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.28),transparent_65%)] blur-2xl" />
           <div className="relative flex flex-col items-center px-6">
-            <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
-              <Monogram size={96} draw />
-            </motion.div>
-            <motion.p initial={{ opacity: 0, letterSpacing: "0.6em" }} animate={{ opacity: 1, letterSpacing: "0.32em" }} transition={{ delay: 0.3, duration: 1 }}
-              className="mt-6 font-display text-xs uppercase text-[#cbd5e1]">
-              Mohamed Afrath Jazy
+            <h1 className="text-center font-display text-[clamp(2rem,7vw,4.5rem)] font-semibold leading-[1.05] tracking-tight">
+              {["Mohamed", "Afrath", "Jazy"].map((w, i) => (
+                <span key={w} className="inline-block overflow-hidden pb-[0.1em] align-bottom">
+                  <motion.span className="inline-block bg-gradient-to-r from-[#e6ecf7] via-[#60a5fa] to-[#22d3ee] bg-clip-text text-transparent"
+                    initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.15 + i * 0.14, ease: [0.22, 1, 0.36, 1] }}>
+                    {w}&nbsp;
+                  </motion.span>
+                </span>
+              ))}
+            </h1>
+            <motion.div className="mt-5 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent" initial={{ width: 0 }} animate={{ width: "min(420px,70vw)" }} transition={{ delay: 0.6, duration: 1.1 }} />
+            <motion.p initial={{ opacity: 0, letterSpacing: "0.6em" }} animate={{ opacity: 1, letterSpacing: "0.32em" }} transition={{ delay: 0.7, duration: 1 }}
+              className="mt-5 text-center font-mono text-[11px] uppercase text-[#9fb0cc]">
+              IT Administrator · Enterprise Technology
             </motion.p>
             <ul className="mt-10 w-[min(320px,80vw)] space-y-2.5 font-mono text-[11px] tracking-wider">
               {steps.map((s, i) => (

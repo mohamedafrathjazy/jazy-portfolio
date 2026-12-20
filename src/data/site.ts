@@ -7,7 +7,6 @@
 export const profile = {
   name: "Mohamed Afrath Jazy",
   shortName: "Afrath Jazy",
-  monogram: "MJ",
   title: "IT Administrator",
   disciplines: ["Enterprise Infrastructure", "Microsoft Cloud", "Cybersecurity", "Digital Transformation"],
   location: "Doha, Qatar",

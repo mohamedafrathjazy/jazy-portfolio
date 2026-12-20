@@ -2,14 +2,12 @@ import Link from "next/link";
 import { Linkedin } from "@/components/ui/LinkedinIcon";
 
 import { nav, profile } from "@/data/site";
-import { Monogram } from "./Monogram";
 
 export function Footer() {
   return (
     <footer className="border-t hairline py-10">
       <div className="container flex flex-col items-center justify-between gap-6 md:flex-row">
         <div className="flex items-center gap-3">
-          <Monogram size={30} />
           <div>
             <p className="text-sm font-semibold text-ink">{profile.name}</p>
             <p className="text-xs text-muted">{profile.title} · {profile.location}</p>

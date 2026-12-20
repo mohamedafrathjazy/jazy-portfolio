@@ -5,7 +5,6 @@ import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { nav, profile } from "@/data/site";
-import { Monogram } from "./Monogram";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Navbar() {
@@ -27,8 +26,8 @@ export function Navbar() {
       <div className={`transition-all duration-500 ${scrolled ? "glass border-x-0 border-t-0 py-2.5" : "py-4"}`}>
         <nav className="container flex items-center justify-between gap-4" aria-label="Primary">
           <Link href="/" className="focus-ring flex items-center gap-3 rounded-lg" aria-label="Home">
-            <Monogram size={34} />
-            <span className="hidden font-display text-sm font-semibold tracking-wide text-ink sm:block">{profile.name}</span>
+            <span className="h-2 w-2 rounded-full bg-gradient-to-br from-accent to-cyan shadow-[0_0_12px_rgb(var(--cyan)/0.8)]" aria-hidden />
+            <span className="font-display text-[15px] font-semibold tracking-wide text-ink">{profile.name}</span>
           </Link>
           <ul className="hidden items-center gap-1 lg:flex">
             {nav.map((n) => (
@@ -52,7 +51,7 @@ export function Navbar() {
         {open && (
           <motion.div className="fixed inset-0 z-50 bg-bg/95 backdrop-blur-xl lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <div className="container flex items-center justify-between py-4">
-              <Monogram size={34} />
+              <span className="font-display text-[15px] font-semibold text-ink">{profile.name}</span>
               <button className="focus-ring glass grid h-10 w-10 place-items-center rounded-full" onClick={() => setOpen(false)} aria-label="Close menu"><X size={18} /></button>
             </div>
             <ul className="container mt-8 space-y-1">

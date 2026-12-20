@@ -5,7 +5,6 @@ import { Award, CheckCircle2, Cpu } from "lucide-react";
 import { domains, profile } from "@/data/site";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Monogram } from "@/components/Monogram";
 
 const BASE_TILT = 54;
 
@@ -69,8 +68,9 @@ export function Ecosystem() {
               <motion.div className="absolute left-1/2 top-1/2" style={{ transform: reduce ? `translate(-50%,-50%) rotateX(-${BASE_TILT}deg)` : billboard }}>
                 <div className="gradient-border glass grid h-24 w-24 place-items-center rounded-full sm:h-32 sm:w-32">
                   <div className="text-center">
-                    <Monogram size={40} className="mx-auto" />
-                    <p className="mt-1 font-display text-[10px] font-semibold uppercase tracking-[0.18em] text-ink sm:text-xs">{profile.name.split(" ")[0]}</p>
+                    {profile.name.split(" ").map((w) => (
+                      <p key={w} className="font-display text-[10px] font-semibold uppercase leading-tight tracking-[0.12em] text-ink sm:text-[12px]">{w}</p>
+                    ))}
                   </div>
                 </div>
               </motion.div>
