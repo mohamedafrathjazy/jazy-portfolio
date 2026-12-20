@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { timeline } from "@/data/site";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { JourneyMap } from "@/components/JourneyMap";
 
 export function Journey() {
   const root = useRef<HTMLDivElement>(null);
@@ -30,9 +31,13 @@ export function Journey() {
   return (
     <section id="journey" className="relative py-24 sm:py-32">
       <div className="container">
-        <SectionHeading eyebrow="06 — Career journey" title="From support desk to systems ownership."
-          lede="Each role added scope: more users, more sites, more critical systems — and more responsibility for keeping them secure." />
-        <div ref={root} className="relative mt-16">
+        <SectionHeading eyebrow="06 — Career journey" title="From Sri Lanka to Qatar. From support desk to systems ownership."
+          lede="Each move added scope: a new country, more users, more sites, more critical systems — and more responsibility for keeping them secure." />
+      </div>
+      <JourneyMap />
+      <div className="container">
+        <p className="eyebrow mt-16">The journey in detail</p>
+        <div ref={root} className="relative mt-10">
           <div aria-hidden className="absolute left-[19px] top-0 h-full w-px bg-line/15 md:left-1/2" />
           <div ref={line} aria-hidden className="absolute left-[19px] top-0 h-full w-px origin-top bg-gradient-to-b from-accent via-cyan to-platinum md:left-1/2" style={reduce ? {} : { transform: "scaleY(0)" }} />
           <ol className="space-y-12 md:space-y-20">
