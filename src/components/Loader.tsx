@@ -42,7 +42,7 @@ export function Loader() {
           role="status"
           aria-live="polite"
         >
-          <div className="tech-grid absolute inset-0 opacity-40 [mask-image:radial-gradient(circle_at_center,black,transparent_65%)]" />
+          <div className="hex-grid absolute inset-0 opacity-60 [mask-image:radial-gradient(circle_at_center,black,transparent_65%)]" />
           <div className="absolute h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.28),transparent_65%)] blur-2xl" />
           <div className="relative flex flex-col items-center px-6">
             <h1 className="text-center font-display text-[clamp(2rem,7vw,4.5rem)] font-semibold leading-[1.05] tracking-tight">

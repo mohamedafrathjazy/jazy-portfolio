@@ -78,8 +78,8 @@ export function JourneyMap() {
       <div className={reduce ? "" : "sticky top-0 flex h-[100svh] items-center"}>
         <div className="container grid w-full items-center gap-6 pt-16 md:grid-cols-[1.35fr_0.65fr] md:gap-10">
           {/* map */}
-          <div className="glass relative overflow-hidden rounded-[28px]">
-            <div className="tech-grid absolute inset-0 opacity-50" aria-hidden />
+          <div className="glass hud scanlines relative overflow-hidden rounded-[28px]">
+            <div className="hex-grid absolute inset-0 opacity-70" aria-hidden />
             <svg viewBox={`0 0 ${L.w} ${L.h}`} className="relative block h-auto max-h-[62svh] w-full md:max-h-none" role="img"
               aria-label={`Illustrated career route of ${profile.name}: Sri Lanka to Qatar, then IT Support Engineer, Healthcare IT Support and IT Administrator`}>
               <defs>

@@ -6,7 +6,7 @@ export function Stats() {
   return (
     <section id="stats" className="relative py-16 sm:py-20" aria-label="Professional statistics">
       <div className="container">
-        <div className="glass gradient-border grid grid-cols-2 rounded-3xl lg:grid-cols-4">
+        <div className="hud glass gradient-border grid grid-cols-2 rounded-3xl lg:grid-cols-4">
           {stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.08}
               className={`relative px-5 py-8 sm:px-8 sm:py-10 ${i % 2 === 1 ? "border-l hairline" : ""} ${i >= 2 ? "border-t hairline lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}>

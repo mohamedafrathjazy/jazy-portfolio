@@ -8,7 +8,7 @@ export function Contact() {
   return (
     <section id="contact" className="relative overflow-hidden py-28 sm:py-36">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgb(var(--accent)/0.16),transparent_60%)]" />
-      <div aria-hidden className="tech-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
+      <div aria-hidden className="hex-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
       <div className="container text-center">
         <Reveal><p className="eyebrow">09 — Connect</p></Reveal>
         <h2 className="mx-auto mt-5 max-w-4xl font-display text-[clamp(2rem,5vw,3.75rem)] font-semibold leading-[1.08] tracking-tight text-ink">

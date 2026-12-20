@@ -29,13 +29,13 @@ function RotatingSpecialty() {
       <AnimatePresence mode="wait">
         <motion.span
           key={specialties[i]}
-          className="absolute left-0 whitespace-nowrap text-gradient font-semibold"
-          initial={reduce ? { opacity: 0 } : { y: "100%", opacity: 0, filter: "blur(4px)" }}
-          animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-          exit={reduce ? { opacity: 0 } : { y: "-100%", opacity: 0, filter: "blur(4px)" }}
+          className="absolute left-0 whitespace-nowrap font-semibold"
+          initial={reduce ? { opacity: 0 } : { y: "100%", opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={reduce ? { opacity: 0 } : { y: "-100%", opacity: 0 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
-          {specialties[i]}
+          <span className="text-gradient">{specialties[i]}</span>
         </motion.span>
       </AnimatePresence>
     </span>
@@ -62,6 +62,7 @@ export function Hero() {
       {/* Layered background */}
       <div className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_70%_20%,rgb(var(--accent)/0.18),transparent_55%),radial-gradient(ellipse_at_10%_90%,rgb(var(--cyan)/0.10),transparent_50%)]" />
       <div className="tech-grid absolute inset-0 -z-20 animate-grid-pan [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
+      <div className="hex-grid absolute inset-0 -z-20 [mask-image:radial-gradient(ellipse_at_75%_45%,black_10%,transparent_55%)]" />
       <div className="absolute inset-0 -z-10"><Backdrop /></div>
       {/* light trails */}
       {!reduce && [18, 46, 74].map((top, i) => (
@@ -108,10 +109,28 @@ export function Hero() {
         <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
           className="relative mx-auto w-full max-w-[360px] lg:max-w-[340px] xl:max-w-[400px]">
           <div aria-hidden className="absolute -inset-10 -z-10 rounded-full bg-[radial-gradient(circle,rgb(var(--accent)/0.35),transparent_65%)] blur-2xl" />
-          <motion.div style={{ x: portraitX, y: portraitY }} className="gradient-border relative rounded-[28px] p-2 glass">
+          {/* security radar rings */}
+          <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[130%] -translate-x-1/2 -translate-y-1/2">
+            <div className="absolute inset-0 rounded-full border border-cyan/15" />
+            <div className="absolute inset-[9%] rounded-full border border-dashed border-accent/25 motion-safe:[animation:radar_40s_linear_infinite]" />
+            <div className="absolute inset-0 rounded-full motion-safe:[animation:radar_7s_linear_infinite] [background:conic-gradient(from_0deg,transparent_0_82%,rgb(var(--cyan)/0.22)_96%,transparent_100%)] [mask-image:radial-gradient(circle,transparent_44%,black_45%,black_70%,transparent_71%)]" />
+          </div>
+          <motion.div style={{ x: portraitX, y: portraitY }} className="gradient-border hud relative rounded-[28px] p-2 glass">
             <div className="relative aspect-[3/4] overflow-hidden rounded-[22px] bg-bg-2">
               <Image src={profile.photo} alt="Mohamed Afrath Jazy in a black suit and glasses" fill priority sizes="(max-width: 1024px) 380px, 420px" className="object-cover" />
               <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/55 to-transparent" />
+              {/* one-time identity scan sweep (overlay only — the photo itself is untouched) */}
+              {!reduce && (
+                <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+                  <div className="h-16 w-full bg-gradient-to-b from-transparent via-cyan-300/25 to-transparent [animation:scan-sweep_2.4s_ease-in-out_1.2s_1_both]">
+                    <div className="mt-8 h-px w-full bg-cyan-300/80 shadow-[0_0_12px_rgba(34,211,238,0.9)]" />
+                  </div>
+                </div>
+              )}
+              <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduce ? 0 : 3.4, duration: 0.6 }}
+                className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full border border-cyan-300/40 bg-black/45 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-cyan-200 backdrop-blur-md">
+                <ShieldCheck size={12} /> Identity verified · MFA
+              </motion.div>
               <div className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-2xl border border-white/15 bg-black/35 px-4 py-3 text-white backdrop-blur-md">
                 <div>
                   <p className="font-display text-sm font-semibold">{profile.name}</p>

@@ -37,7 +37,7 @@ function AccessSequence() {
   const granted = step >= sequence.length;
 
   return (
-    <div ref={ref} className="glass gradient-border rounded-3xl p-6 sm:p-8">
+    <div ref={ref} className="hud glass gradient-border rounded-3xl p-6 sm:p-8">
       <div className="flex items-center justify-between">
         <p className="eyebrow">Access verification sequence</p>
         <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Conceptual</span>

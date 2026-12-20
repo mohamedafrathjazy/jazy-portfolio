@@ -120,3 +120,35 @@ body {
 @keyframes mj-draw { to { stroke-dashoffset: 0; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 section[id] { scroll-margin-top: 72px; }
+
+/* ---------- Cybersecurity layer ---------- */
+@layer components {
+  /* hexagonal security mesh */
+  .hex-grid {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 0 56 16v33L28 65 0 49V16Z M28 65v33' fill='none' stroke='%2394b2e6' stroke-opacity='.10' stroke-width='1'/%3E%3C/svg%3E");
+    background-size: 56px 98px;
+  }
+  /* HUD corner brackets */
+  .hud { position: relative; }
+  .hud::after {
+    content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+    background:
+      linear-gradient(rgb(var(--cyan)) 0 0) top left / 18px 2px no-repeat,
+      linear-gradient(rgb(var(--cyan)) 0 0) top left / 2px 18px no-repeat,
+      linear-gradient(rgb(var(--cyan)) 0 0) top right / 18px 2px no-repeat,
+      linear-gradient(rgb(var(--cyan)) 0 0) top right / 2px 18px no-repeat,
+      linear-gradient(rgb(var(--cyan)) 0 0) bottom left / 18px 2px no-repeat,
+      linear-gradient(rgb(var(--cyan)) 0 0) bottom left / 2px 18px no-repeat,
+      linear-gradient(rgb(var(--cyan)) 0 0) bottom right / 18px 2px no-repeat,
+      linear-gradient(rgb(var(--cyan)) 0 0) bottom right / 2px 18px no-repeat;
+    opacity: .7;
+  }
+  /* faint scanlines for display surfaces */
+  .scanlines::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; z-index: 1;
+    background: repeating-linear-gradient(to bottom, rgb(var(--line) / .035) 0 1px, transparent 1px 4px);
+  }
+}
+@keyframes scan-sweep { 0% { transform: translateY(-10%); opacity: 0 } 10% { opacity: 1 } 90% { opacity: 1 } 100% { transform: translateY(110%); opacity: 0 } }
+@keyframes ticker { to { transform: translateX(-50%); } }
+@keyframes radar { to { transform: rotate(360deg); } }

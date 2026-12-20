@@ -96,7 +96,7 @@ export function Ecosystem() {
           </div>
 
           {/* detail panel */}
-          <div id="domain-panel" aria-live="polite" className="glass gradient-border min-h-[420px] rounded-3xl p-6 sm:p-8">
+          <div id="domain-panel" aria-live="polite" className="hud glass gradient-border min-h-[420px] rounded-3xl p-6 sm:p-8">
             <AnimatePresence mode="wait">
               <motion.div key={d.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35 }}>
                 <div className="flex items-center gap-3">

@@ -44,7 +44,7 @@ export function Infrastructure() {
         </div>
 
         <div className="mt-10 grid gap-8 xl:grid-cols-[1fr_340px]">
-          <div className="glass relative overflow-hidden rounded-3xl">
+          <div className="glass scanlines relative overflow-hidden rounded-3xl">
             <p className="flex items-center gap-1.5 px-5 pt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-muted md:hidden"><MoveHorizontal size={12} /> Swipe to explore</p>
             <div className="overflow-x-auto overscroll-x-contain [scrollbar-width:thin]">
               <div className="relative min-w-[760px] p-4 sm:p-6">
@@ -94,7 +94,7 @@ export function Infrastructure() {
             </div>
           </div>
 
-          <aside id="infra-panel" aria-live="polite" className="glass gradient-border rounded-3xl p-6">
+          <aside id="infra-panel" aria-live="polite" className="hud glass gradient-border rounded-3xl p-6">
             <AnimatePresence mode="wait">
               <motion.div key={node.id} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -8 }} transition={{ duration: 0.3 }}>
                 <p className="eyebrow">Component</p>
