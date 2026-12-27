@@ -62,7 +62,7 @@ export const domains: Domain[] = [
       "Support infrastructure serving a 300+ user, multi-branch environment",
       "Virtualisation, backup and infrastructure monitoring as part of daily administration",
     ],
-    credentials: ["ITIL® 5 Foundation"],
+    credentials: ["Microsoft Certified: Windows Server Administrator Associate (AZ-802)", "ITIL® 5 Foundation"],
   },
   {
     id: "cloud",
@@ -88,7 +88,7 @@ export const domains: Domain[] = [
       "Administer hybrid identity across on-premises Active Directory and Microsoft Entra ID",
       "Apply MFA, Conditional Access and least-privilege principles to user access",
     ],
-    credentials: ["Microsoft Certified: Identity and Access Administrator Associate (SC-300)"],
+    credentials: ["Microsoft Certified: Identity and Access Administrator Associate (SC-300)", "Microsoft Certified: Windows Server Administrator Associate (AZ-802)"],
   },
   {
     id: "networking",

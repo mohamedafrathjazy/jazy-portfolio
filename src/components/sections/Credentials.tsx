@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
-import { ExternalLink, GraduationCap, ShieldCheck, Compass, Users } from "lucide-react";
+import { ExternalLink, GraduationCap, ShieldCheck, Compass, Users, ServerCog } from "lucide-react";
 import { credentials, education } from "@/data/credentials";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TiltCard } from "@/components/ui/TiltCard";
@@ -46,7 +46,9 @@ export function Credentials() {
                           <Image src={c.badge} alt={`${c.name} badge`} fill sizes="80px" className="object-contain p-1.5" />
                         </span>
                       ) : (
-                        <span className="grid h-20 w-20 shrink-0 place-items-center rounded-2xl border border-dashed border-accent/50 text-accent"><Compass size={26} /></span>
+                        c.category === "earned"
+                          ? <span className="grid h-20 w-20 shrink-0 place-items-center rounded-2xl border border-cyan/40 bg-cyan/10 text-cyan"><ServerCog size={30} /></span>
+                          : <span className="grid h-20 w-20 shrink-0 place-items-center rounded-2xl border border-dashed border-accent/50 text-accent"><Compass size={26} /></span>
                       )}
                       <div className="min-w-0">
                         <p className="text-xs text-muted">{c.issuer}{c.code ? ` · ${c.code}` : ""}</p>
@@ -85,7 +87,7 @@ export function Credentials() {
             <div>
               <p className="eyebrow">Development roadmap</p>
               <ol className="mt-2 space-y-1.5 text-sm text-muted">
-                <li><span className="text-ink">Now —</span> SC-300 · ITIL® 5 Foundation complete</li>
+                <li><span className="text-ink">Now —</span> SC-300 · AZ-802 · ITIL® 5 Foundation complete</li>
                 <li><span className="text-ink">Next —</span> MS-102 Microsoft 365 Administrator Expert</li>
                 <li><span className="text-ink">Then —</span> ISC2 certification pathway</li>
               </ol>

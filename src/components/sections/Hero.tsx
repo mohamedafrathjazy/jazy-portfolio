@@ -100,6 +100,7 @@ export function Hero() {
           <motion.div {...fade(0.8)} className="mt-10 flex flex-wrap items-center gap-2">
             <span className="chip"><MapPin size={12} /> {profile.location} · from {profile.origin}</span>
             <span className="chip">SC-300 Certified</span>
+            <span className="chip">AZ-802 Certified</span>
             <span className="chip">ITIL® 5 Foundation</span>
             <span className="chip">ISACA Member</span>
           </motion.div>
