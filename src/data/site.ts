@@ -14,7 +14,9 @@ export const profile = {
   careerStart: 2019,
   linkedin: "https://www.linkedin.com/in/mohamedafrathjazy/",
   linkedinHandle: "mohamedafrathjazy",
-  cvPath: "/documents/Mohamed-Afrath-Jazy-CV.pdf",
+  // Put your CV at public/documents/Mohamed-Afrath-Jazy-CV.pdf, then set this to "/documents/Mohamed-Afrath-Jazy-CV.pdf".
+  // While empty, every "Download CV" button stays hidden (no broken links).
+  cvPath: "",
   photo: "/images/mohamed-afrath-jazy.webp",
   siteUrl: "https://mohamedafrathjazy.com", // ← change to your real domain before deploying
   headline: ["Building Secure Systems.", "Engineering Intelligent Solutions."],

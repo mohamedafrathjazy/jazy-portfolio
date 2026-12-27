@@ -34,7 +34,7 @@ export const credentials: Credential[] = [
     code: "AZ-802",
     issuer: "Microsoft",
     category: "earned",
-    // Add your official badge image at /public/images/badges/az-802.webp and set: badge: "/images/badges/az-802.webp",
+    badge: "/images/badges/az-802.svg", // official Microsoft Learn associate badge
     detail: "Deploying, managing, securing and troubleshooting Windows Server — Active Directory, Hyper-V, DNS/DHCP, file services — on-premises, in Azure and across hybrid environments.",
     issuerUrl: "https://learn.microsoft.com/en-us/credentials/certifications/windows-server-hybrid-administrator/",
     verifyUrl: "",

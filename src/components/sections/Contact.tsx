@@ -18,7 +18,7 @@ export function Contact() {
           <p className="mx-auto mt-6 max-w-xl text-muted">Open to conversations with technology leaders, hiring teams and peers about enterprise infrastructure, identity and security.</p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <Button href={profile.linkedin} external ariaLabel="Connect on LinkedIn (opens in a new tab)"><Linkedin size={16} /> Connect on LinkedIn</Button>
-            <Button href={profile.cvPath} variant="ghost" download ariaLabel="Download CV (PDF)"><Download size={16} /> Download CV</Button>
+            {profile.cvPath && <Button href={profile.cvPath} variant="ghost" download ariaLabel="Download CV (PDF)"><Download size={16} /> Download CV</Button>}
           </div>
           <p className="mt-8 inline-flex items-center gap-1.5 text-sm text-muted"><MapPin size={14} /> {profile.location}</p>
         </Reveal>

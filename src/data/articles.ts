@@ -29,13 +29,10 @@ export const articles: Article[] = [
     readMinutes: 6,
     featured: true,
     published: true,
-    download: {
-      label: "Download the full PDF",
-      // Place the PDF at /public/documents/ITIL-5-Foundation-Learning-Experience.pdf
-      href: "/documents/ITIL-5-Foundation-Learning-Experience.pdf",
-    },
+    // Add the PDF at public/documents/ITIL-5-Foundation-Learning-Experience.pdf, then uncomment to show the download button:
+    // download: { label: "Download the full PDF", href: "/documents/ITIL-5-Foundation-Learning-Experience.pdf" },
     body: [
-      { p: "This article accompanies my personal write-up on earning the ITIL® (Version 5) Foundation certification from PeopleCert. The full document is available to download below." },
+      { p: "This article accompanies my personal write-up on earning the ITIL® (Version 5) Foundation certification from PeopleCert." },
       { h2: "Why ITIL, and why now" },
       { p: "Technical skill keeps systems running; service management makes sure they deliver value to the people who depend on them. ITIL gives a shared language for that — useful whether you are resolving a single ticket or planning a new platform." },
       { h2: "Where it shows up in my work" },

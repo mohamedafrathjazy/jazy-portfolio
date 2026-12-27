@@ -92,7 +92,7 @@ export function Hero() {
           <motion.p {...fade(0.6)} className="mt-5 max-w-xl leading-relaxed text-muted">{profile.summary}</motion.p>
           <motion.div {...fade(0.7)} className="mt-9 flex flex-wrap items-center gap-3">
             <Button href="/#projects">Explore my work <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" /></Button>
-            <Button href={profile.cvPath} variant="ghost" download ariaLabel="Download CV (PDF)"><Download size={16} /> Download CV</Button>
+            {profile.cvPath && <Button href={profile.cvPath} variant="ghost" download ariaLabel="Download CV (PDF)"><Download size={16} /> Download CV</Button>}
             <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="focus-ring inline-flex min-h-[44px] items-center gap-2 rounded-full px-3 text-sm font-medium text-muted hover:text-ink">
               <Linkedin size={16} /> LinkedIn
             </a>
