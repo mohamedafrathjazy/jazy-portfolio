@@ -21,9 +21,10 @@ export default {
       },
       fontFamily: {
         sans: ["'Inter Variable'", "system-ui", "sans-serif"],
-        display: ["'Sora Variable'", "'Inter Variable'", "system-ui", "sans-serif"],
+        display: ["'Playfair Display Variable'", "Georgia", "serif"],
         mono: ["'JetBrains Mono'", "ui-monospace", "monospace"],
       },
+      borderRadius: { "2xl": "12px", "3xl": "16px" },
       keyframes: {
         "border-spin": { to: { "--angle": "360deg" } },
         shimmer: { "0%": { backgroundPosition: "-200% 0" }, "100%": { backgroundPosition: "200% 0" } },

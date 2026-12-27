@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 
 export function FeaturedArticle({ a }: { a: Article }) {
   return (
-    <article className="glass gradient-border grid gap-8 overflow-hidden rounded-[32px] p-6 sm:p-10 md:grid-cols-[auto_1fr] md:items-center">
+    <article className="glass gradient-border grid gap-8 overflow-hidden rounded-[18px] p-6 sm:p-10 md:grid-cols-[auto_1fr] md:items-center">
       <div className="relative mx-auto h-36 w-36 shrink-0 sm:h-44 sm:w-44">
         <div aria-hidden className="absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgb(139_92_246/0.35),transparent_65%)] blur-xl" />
         <Image src="/images/badges/itil-5-foundation.webp" alt="ITIL Version 5 Foundation badge" fill sizes="176px" className="rounded-full object-contain" />

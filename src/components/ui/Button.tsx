@@ -7,10 +7,10 @@ type Props = { href: string; children: ReactNode; variant?: "primary" | "ghost";
 
 export function Button({ href, children, variant = "primary", external, download, className, ariaLabel }: Props) {
   const cls = cn(
-    "focus-ring group relative inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors",
+    "focus-ring group relative inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-[3px] px-7 py-3 text-[12px] font-semibold uppercase tracking-[0.18em] transition-colors duration-300",
     variant === "primary"
-      ? "bg-accent text-white shadow-[0_8px_30px_-8px_rgb(var(--accent)/0.7)] hover:bg-accent/90"
-      : "glass gradient-border text-ink hover:text-cyan",
+      ? "bg-accent text-[#141210] shadow-[0_10px_40px_-12px_rgb(var(--accent)/0.6)] hover:bg-cyan"
+      : "border border-accent/50 text-ink hover:border-accent hover:text-accent",
     className
   );
   const inner = <>{children}</>;

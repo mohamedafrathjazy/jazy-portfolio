@@ -46,7 +46,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
         <ul className="mt-6 flex flex-wrap gap-2">{p.stack.map((s) => <li key={s} className="chip">{s}</li>)}</ul>
 
         <Reveal className="mt-14">
-          <div className="glass gradient-border rounded-[28px] p-6 sm:p-10"><WorkflowStepper steps={p.flow} label={`${p.title} workflow`} /></div>
+          <div className="glass gradient-border rounded-[18px] p-6 sm:p-10"><WorkflowStepper steps={p.flow} label={`${p.title} workflow`} /></div>
         </Reveal>
 
         <div className="mt-8 grid gap-5 md:grid-cols-2">

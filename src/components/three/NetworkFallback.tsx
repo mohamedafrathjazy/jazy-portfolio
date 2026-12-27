@@ -8,7 +8,7 @@ export function NetworkFallback() {
     <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
       {links.map(([a, b], i) => (
         <line key={i} x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]}
-          stroke="rgb(var(--accent))" strokeOpacity="0.22" strokeWidth="0.15" vectorEffect="non-scaling-stroke"
+          stroke="rgb(var(--accent))" strokeOpacity="0.18" strokeWidth="0.15" vectorEffect="non-scaling-stroke"
           strokeDasharray="2 3" className="animate-dash" style={{ animationDuration: `${2 + (i % 4)}s` }} />
       ))}
       {nodes.map(([x, y], i) => (

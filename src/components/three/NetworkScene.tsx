@@ -107,8 +107,8 @@ export default function NetworkScene({ light = false, count = 90 }: { light?: bo
     return () => io.disconnect();
   }, []);
   const palette: Palette = light
-    ? { node: "#1d4ed8", hub: "#0891b2", line: "#334155", packet: "#0e7490" }
-    : { node: "#60a5fa", hub: "#22d3ee", line: "#7aa2e0", packet: "#a5f3fc" };
+    ? { node: "#8a6a32", hub: "#9c7a3c", line: "#6b5a3a", packet: "#7a5e2c" }
+    : { node: "#c9a96a", hub: "#e6d3a3", line: "#8f7a52", packet: "#f3e6c4" };
   return (
     <div ref={wrap} className="absolute inset-0" aria-hidden>
       <Canvas

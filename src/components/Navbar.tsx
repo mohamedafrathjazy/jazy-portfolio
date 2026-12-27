@@ -22,17 +22,16 @@ export function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <motion.div className="absolute left-0 top-0 h-[2px] w-full origin-left bg-gradient-to-r from-accent via-cyan to-platinum" style={{ scaleX: progress }} aria-hidden />
+      <motion.div className="absolute left-0 top-0 h-[2px] w-full origin-left bg-accent" style={{ scaleX: progress }} aria-hidden />
       <div className={`transition-all duration-500 ${scrolled ? "glass border-x-0 border-t-0 py-2.5" : "py-4"}`}>
         <nav className="container flex items-center justify-between gap-4" aria-label="Primary">
           <Link href="/" className="focus-ring flex items-center gap-3 rounded-lg" aria-label="Home">
-            <span className="h-2 w-2 rounded-full bg-gradient-to-br from-accent to-cyan shadow-[0_0_12px_rgb(var(--cyan)/0.8)]" aria-hidden />
-            <span className="font-display text-[15px] font-semibold tracking-wide text-ink">{profile.name}</span>
+            <span className="font-display text-[19px] font-medium text-ink">Mohamed <span className="italic text-accent">Afrath</span> Jazy</span>
           </Link>
           <ul className="hidden items-center gap-1 lg:flex">
             {nav.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} className="focus-ring rounded-full px-3.5 py-2 text-sm text-muted transition-colors hover:text-ink">{n.label}</Link>
+                <Link href={n.href} className="focus-ring rounded px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted transition-colors hover:text-accent">{n.label}</Link>
               </li>
             ))}
           </ul>

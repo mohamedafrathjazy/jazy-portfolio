@@ -23,7 +23,7 @@ export function Projects() {
 
         {/* Flagship */}
         <Reveal className="mt-14">
-          <article className="glass gradient-border overflow-hidden rounded-[32px]">
+          <article className="glass gradient-border overflow-hidden rounded-[18px]">
             <div className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
               <div>
                 <div className="flex flex-wrap items-center gap-2">

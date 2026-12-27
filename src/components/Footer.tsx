@@ -9,7 +9,7 @@ export function Footer() {
       <div className="container flex flex-col items-center justify-between gap-6 md:flex-row">
         <div className="flex items-center gap-3">
           <div>
-            <p className="text-sm font-semibold text-ink">{profile.name}</p>
+            <p className="font-display text-lg text-ink">{profile.name}</p>
             <p className="text-xs text-muted">{profile.title} · {profile.location}</p>
           </div>
         </div>

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/inter";
-import "@fontsource-variable/sora";
+import "@fontsource-variable/playfair-display";
+import "@fontsource-variable/playfair-display/wght-italic.css";
 import "@fontsource/jetbrains-mono/400.css";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [{ media: "(prefers-color-scheme: dark)", color: "#05070c" }, { media: "(prefers-color-scheme: light)", color: "#f4f6fa" }],
+  themeColor: [{ media: "(prefers-color-scheme: dark)", color: "#09090a" }, { media: "(prefers-color-scheme: light)", color: "#f7f4ee" }],
   width: "device-width",
   initialScale: 1,
 };
